@@ -23,8 +23,6 @@ export default function YearSelectionPage({ params }: { params: { course: string
     notFound();
   }
 
-  const years = Array.from({ length: course.years }, (_, i) => i + 1);
-
   return (
     <div className="bg-background min-h-screen">
        <header className="flex items-center justify-between p-4">
@@ -45,8 +43,8 @@ export default function YearSelectionPage({ params }: { params: { course: string
                 Select your year of study.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-4xl mx-auto">
-                {years.map((year) => (
-                    <Link href="/login" key={year}>
+                {course.years.map(({ year }) => (
+                    <Link href={`/courses/${course.slug}/${year}`} key={year}>
                         <Card className="text-left h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer">
                         <CardHeader>
                             <CardTitle className="text-xl">{getOrdinal(year)} Year</CardTitle>
