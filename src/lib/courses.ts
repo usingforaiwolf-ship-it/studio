@@ -3,6 +3,17 @@ export type Course = {
     name: string;
     description: string;
     slug: string;
+    years?: {
+        year: number;
+        subjects: string[];
+    }[];
+    specializations?: Specialization[];
+};
+
+export type Specialization = {
+    name: string;
+    description: string;
+    slug: string;
     years: {
         year: number;
         subjects: string[];
@@ -10,6 +21,79 @@ export type Course = {
 };
 
 export const courses: Course[] = [
+  {
+    name: 'B.Tech',
+    description: 'Bachelor of Technology',
+    slug: 'btech',
+    specializations: [
+        { 
+            name: 'CSE', 
+            slug: 'cse',
+            description: 'Computer Science and Engineering',
+            years: [
+                { year: 1, subjects: ['Physics', 'Chemistry', 'Maths-I', 'Programming in C'] },
+                { year: 2, subjects: ['Data Structures', 'Algorithms', 'Operating Systems', 'DBMS'] },
+                { year: 3, subjects: ['Computer Networks', 'Software Engineering', 'Compiler Design', 'Web Technologies'] },
+                { year: 4, subjects: ['AI', 'Machine Learning', 'Cyber Security', 'Project'] },
+            ]
+        },
+        { 
+            name: 'AI', 
+            slug: 'ai',
+            description: 'Artificial Intelligence and Machine Learning',
+            years: [
+                { year: 1, subjects: ['Introduction to AI', 'Linear Algebra', 'Python Programming', 'Digital Logic'] },
+                { year: 2, subjects: ['Machine Learning', 'Natural Language Processing', 'Data Structures', 'Probability'] },
+                { year: 3, subjects: ['Deep Learning', 'Computer Vision', 'Reinforcement Learning', 'Big Data'] },
+                { year: 4, subjects: ['AI Ethics', 'Robotics', 'Expert Systems', 'Final Project'] },
+            ]
+        },
+        { 
+            name: 'Data Science', 
+            slug: 'ds',
+            description: 'Data Science and Analytics',
+            years: [
+                { year: 1, subjects: ['Intro to Data Science', 'Statistics', 'Python for DS', 'Database Management'] },
+                { year: 2, subjects: ['Data Warehousing', 'Data Mining', 'Machine Learning', 'Data Visualization'] },
+                { year: 3, subjects: ['Big Data Technologies', 'Time Series Analysis', 'Cloud Computing', 'Deep Learning'] },
+                { year: 4, subjects: ['Natural Language Processing', 'Data Ethics', 'Domain Specialization', 'Capstone Project'] },
+            ]
+        },
+        { 
+            name: 'IT', 
+            slug: 'it',
+            description: 'Information Technology',
+            years: [
+                { year: 1, subjects: ['Fundamentals of IT', 'Web Development', 'C++ Programming', 'Database Systems'] },
+                { year: 2, subjects: ['Object Oriented Programming', 'Data Structures', 'Computer Networks', 'Software Engineering'] },
+                { year: 3, subjects: ['Information Security', 'Cloud Computing', 'Mobile Applications', 'Data Warehousing'] },
+                { year: 4, subjects: ['IoT', 'Project Management', 'E-commerce', 'Final Project'] },
+            ]
+        },
+        { 
+            name: 'Mechanical', 
+            slug: 'mech',
+            description: 'Mechanical Engineering',
+            years: [
+                { year: 1, subjects: ['Engineering Mechanics', 'Thermodynamics', 'Material Science', 'Workshop Technology'] },
+                { year: 2, subjects: ['Fluid Mechanics', 'Theory of Machines', 'Manufacturing Processes', 'Strength of Materials'] },
+                { year: 3, subjects: ['Heat Transfer', 'Machine Design', 'Control Systems', 'Automobile Engineering'] },
+                { year: 4, subjects: ['Robotics', 'CAD/CAM', 'Finite Element Analysis', 'Major Project'] },
+            ]
+        },
+        { 
+            name: 'Civil', 
+            slug: 'civil',
+            description: 'Civil Engineering',
+            years: [
+                { year: 1, subjects: ['Surveying', 'Building Materials', 'Engineering Mechanics', 'Basic Civil Engineering'] },
+                { year: 2, subjects: ['Structural Analysis', 'Geotechnical Engineering', 'Fluid Mechanics', 'Transportation Engineering'] },
+                { year: 3, subjects: ['Concrete Technology', 'Steel Structures', 'Environmental Engineering', 'Water Resources'] },
+                { year: 4, subjects: ['Construction Management', 'Earthquake Engineering', 'Advanced Surveying', 'Final Project'] },
+            ]
+        },
+    ]
+  },
   {
     name: 'BCA',
     description: 'Bachelor of Computer Applications',

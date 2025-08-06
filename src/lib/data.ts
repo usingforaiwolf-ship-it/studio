@@ -2,9 +2,9 @@
 import type { Note } from './definitions';
 
 export const notes: Note[] = [
-  // B.Tech Year 1 (Now removed from courses, but data can remain for reference or future use)
+  // B.Tech CSE Year 1
   {
-    id: 'btech-1-physics-1',
+    id: 'btech-cse-1-physics-1',
     title: 'Mechanics & Waves',
     description: 'Lecture notes on Newtonian mechanics, oscillations, and wave phenomena.',
     subject: 'Physics',
@@ -13,9 +13,12 @@ export const notes: Note[] = [
     uploadDate: '2023-08-15',
     file: { name: 'BTECH_Y1_Physics_1.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 1,
   },
   {
-    id: 'btech-1-chem-1',
+    id: 'btech-cse-1-chem-1',
     title: 'Intro to Chemical Bonding',
     description: 'Notes on VSEPR theory, hybridization, and molecular orbital theory.',
     subject: 'Chemistry',
@@ -24,9 +27,12 @@ export const notes: Note[] = [
     uploadDate: '2023-08-20',
     file: { name: 'BTECH_Y1_Chemistry_1.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 1,
   },
   {
-    id: 'btech-1-maths1-1',
+    id: 'btech-cse-1-maths1-1',
     title: 'Differential Calculus Summary',
     description: 'Key concepts of limits, continuity, and derivatives.',
     subject: 'Maths-I',
@@ -35,9 +41,12 @@ export const notes: Note[] = [
     uploadDate: '2023-09-01',
     file: { name: 'BTECH_Y1_Maths1_1.docx', url: '#', type: 'DOCX' },
     version: 2,
+    course: 'btech',
+    specialization: 'cse',
+    year: 1,
   },
   {
-    id: 'btech-1-cprog-1',
+    id: 'btech-cse-1-cprog-1',
     title: 'C Programming Basics',
     description: 'Introduction to C programming syntax, variables, and control flow.',
     subject: 'Programming in C',
@@ -46,9 +55,13 @@ export const notes: Note[] = [
     uploadDate: '2023-09-05',
     file: { name: 'BTECH_Y1_C_Programming_1.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 1,
   },
+  // B.Tech CSE Year 2
   {
-    id: 'btech-2-ds-1',
+    id: 'btech-cse-2-ds-1',
     title: 'Linked Lists Explained',
     description: 'Notes and implementation of singly, doubly, and circular linked lists.',
     subject: 'Data Structures',
@@ -57,9 +70,12 @@ export const notes: Note[] = [
     uploadDate: '2024-02-10',
     file: { name: 'BTECH_Y2_DS_LinkedLists.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 2,
   },
   {
-    id: 'btech-2-algo-1',
+    id: 'btech-cse-2-algo-1',
     title: 'Sorting Algorithms Comparison',
     description: 'Analysis of bubble sort, insertion sort, merge sort, and quick sort.',
     subject: 'Algorithms',
@@ -68,9 +84,13 @@ export const notes: Note[] = [
     uploadDate: '2024-02-15',
     file: { name: 'BTECH_Y2_Algos_Sorting.docx', url: '#', type: 'DOCX' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 2,
   },
+  // B.Tech CSE Year 3
   {
-    id: 'btech-3-os-1',
+    id: 'btech-cse-3-os-1',
     title: 'Process Synchronization',
     description: 'Notes on semaphores, mutexes, and monitors.',
     subject: 'Operating Systems',
@@ -79,20 +99,13 @@ export const notes: Note[] = [
     uploadDate: '2023-10-01',
     file: { name: 'BTECH_Y3_OS_Sync.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 3,
   },
+  // B.Tech CSE Year 4
   {
-    id: 'btech-3-dbms-1',
-    title: 'SQL Joins Explained',
-    description: 'A detailed guide to different types of SQL joins with examples.',
-    subject: 'DBMS',
-    tags: ['dbms', 'sql', 'joins'],
-    uploader: { name: 'John Smith', avatarUrl: 'https://placehold.co/100x100.png' },
-    uploadDate: '2023-10-05',
-    file: { name: 'BTECH_Y3_DBMS_Joins.docx', url: '#', type: 'DOCX' },
-    version: 1,
-  },
-  {
-    id: 'btech-4-ai-1',
+    id: 'btech-cse-4-ai-1',
     title: 'Search Algorithms in AI',
     description: 'Covers BFS, DFS, A* search algorithms.',
     subject: 'AI',
@@ -101,9 +114,12 @@ export const notes: Note[] = [
     uploadDate: '2024-03-10',
     file: { name: 'BTECH_Y4_AI_Search.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 4,
   },
   {
-    id: 'btech-4-ml-1',
+    id: 'btech-cse-4-ml-1',
     title: 'Introduction to Neural Networks',
     description: 'Basic concepts of perceptrons and multi-layer perceptrons.',
     subject: 'Machine Learning',
@@ -112,6 +128,9 @@ export const notes: Note[] = [
     uploadDate: '2024-03-15',
     file: { name: 'BTECH_Y4_ML_NN.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'btech',
+    specialization: 'cse',
+    year: 4,
   },
   // B.Des Year 1
   {
@@ -123,7 +142,9 @@ export const notes: Note[] = [
     uploader: { name: 'Aisha Khan', avatarUrl: 'https://placehold.co/100x100.png' },
     uploadDate: '2023-09-10',
     file: { name: 'BDES_Y1_ElementsOfDesign.pdf', url: '#', type: 'PDF' },
-    version: 1
+    version: 1,
+    course: 'bdes',
+    year: 1,
   },
   {
     id: 'bdes-1-hoa-1',
@@ -134,7 +155,9 @@ export const notes: Note[] = [
     uploader: { name: 'Leo Matthews', avatarUrl: 'https://placehold.co/100x100.png' },
     uploadDate: '2023-09-12',
     file: { name: 'BDES_Y1_Renaissance.docx', url: '#', type: 'DOCX' },
-    version: 1
+    version: 1,
+    course: 'bdes',
+    year: 1,
   },
   // B.Com Year 1
   {
@@ -146,7 +169,9 @@ export const notes: Note[] = [
     uploader: { name: 'Nisha Desai', avatarUrl: 'https://placehold.co/100x100.png' },
     uploadDate: '2023-08-25',
     file: { name: 'BCOM_Y1_JournalLedger.pdf', url: '#', type: 'PDF' },
-    version: 2
+    version: 2,
+    course: 'bcom',
+    year: 1,
   },
   {
     id: 'bcom-1-blaw-1',
@@ -157,7 +182,9 @@ export const notes: Note[] = [
     uploader: { name: 'Raj Verma', avatarUrl: 'https://placehold.co/100x100.png' },
     uploadDate: '2023-08-28',
     file: { name: 'BCOM_Y1_ContractAct.pdf', url: '#', type: 'PDF' },
-    version: 1
+    version: 1,
+    course: 'bcom',
+    year: 1,
   },
    // BCA Year 2
   {
@@ -170,7 +197,10 @@ export const notes: Note[] = [
     uploadDate: '2023-11-20',
     file: { name: 'BCA_Y2_Java_OOP.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'bca',
+    year: 2,
   },
+  // BCA Year 1
   {
     id: 'bca-1-c-1',
     title: 'Intro to C Programming',
@@ -181,6 +211,8 @@ export const notes: Note[] = [
     uploadDate: '2023-09-15',
     file: { name: 'BCA_Y1_C_Intro.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'bca',
+    year: 1,
   },
   // MCA
    {
@@ -193,6 +225,8 @@ export const notes: Note[] = [
     uploadDate: '2024-01-20',
     file: { name: 'MCA_Y1_Adv_DS.pdf', url: '#', type: 'PDF' },
     version: 1,
+    course: 'mca',
+    year: 1,
   },
   // MBA
   {
@@ -205,5 +239,7 @@ export const notes: Note[] = [
     uploadDate: '2023-09-20',
     file: { name: 'MBA_Y1_Finance_Ratios.docx', url: '#', type: 'DOCX' },
     version: 2,
+    course: 'mba',
+    year: 1,
   },
 ];

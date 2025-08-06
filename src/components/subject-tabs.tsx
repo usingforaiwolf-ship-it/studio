@@ -10,12 +10,20 @@ import { Note } from '@/lib/definitions';
 interface SubjectTabsProps {
   subjects: string[];
   allNotes: Note[];
+  course: string;
+  specialization?: string;
+  year: number;
 }
 
-export function SubjectTabs({ subjects, allNotes }: SubjectTabsProps) {
+export function SubjectTabs({ subjects, allNotes, course, specialization, year }: SubjectTabsProps) {
   const [selectedSubject, setSelectedSubject] = useState(subjects[0]);
 
-  const filteredNotes = allNotes.filter(note => note.subject.toLowerCase() === selectedSubject.toLowerCase());
+  const filteredNotes = allNotes.filter(note => 
+    note.course === course &&
+    (specialization ? note.specialization === specialization : true) &&
+    note.year === year &&
+    note.subject.toLowerCase() === selectedSubject.toLowerCase()
+  );
 
   return (
     <Tabs value={selectedSubject} onValueChange={setSelectedSubject} className="w-full">

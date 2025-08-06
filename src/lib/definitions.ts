@@ -15,4 +15,7 @@ export type Note = {
     type: 'PDF' | 'DOCX' | 'TXT' | 'PNG';
   };
   version: number;
+  course: string;
+  specialization?: string;
+  year: number;
 };

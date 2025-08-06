@@ -19,7 +19,7 @@ function getOrdinal(n: number) {
 export default function YearSelectionPage({ params }: { params: { course: string } }) {
   const course = getCourseBySlug(params.course);
 
-  if (!course) {
+  if (!course || !course.years) {
     notFound();
   }
 

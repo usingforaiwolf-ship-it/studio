@@ -21,7 +21,7 @@ export default function SubjectNotesPage({ params }: { params: { course: string,
   const course = getCourseBySlug(params.course);
   const year = parseInt(params.year, 10);
   
-  if (!course || isNaN(year)) {
+  if (!course || isNaN(year) || !course.years) {
     notFound();
   }
 
@@ -53,7 +53,7 @@ export default function SubjectNotesPage({ params }: { params: { course: string,
               </p>
             </div>
             
-            <SubjectTabs subjects={yearData.subjects} allNotes={allNotes} />
+            <SubjectTabs subjects={yearData.subjects} allNotes={allNotes} course={params.course} year={year} />
         </div>
       </main>
     </div>
