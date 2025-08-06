@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -12,20 +13,30 @@ import {
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Files, BookUser, User, LogOut, Notebook, PanelLeft } from 'lucide-react';
+import { LayoutDashboard, Files, BookUser, User, LogOut, Notebook, PanelLeft, Upload } from 'lucide-react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
+// In a real app, you'd get this from your auth provider
+const user = {
+    name: 'Demo User',
+    email: 'demo.user@university.edu',
+    isAdmin: true, 
+};
+
 const menuItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/courses/btech', label: 'Access Notes', icon: Files },
-  { href: '#', label: 'My Notes', icon: BookUser },
-  { href: '#', label: 'Profile', icon: User },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, adminOnly: false },
+  { href: '/courses/btech', label: 'Access Notes', icon: Files, adminOnly: false },
+  { href: '/upload', label: 'Upload Note', icon: Upload, adminOnly: true },
+  { href: '#', label: 'My Notes', icon: BookUser, adminOnly: false },
+  { href: '#', label: 'Profile', icon: User, adminOnly: false },
 ];
 
 export function AppSidebar() {
   const pathname = usePathname();
   const { toggleSidebar } = useSidebar();
+
+  const availableMenuItems = menuItems.filter(item => !item.adminOnly || (item.adminOnly && user.isAdmin));
 
   return (
     <Sidebar>
@@ -42,7 +53,7 @@ export function AppSidebar() {
       </SidebarHeader>
       <SidebarContent className="flex-1 p-4">
         <SidebarMenu>
-          {menuItems.map((item) => (
+          {availableMenuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
               <SidebarMenuButton
                 as="a"
@@ -67,8 +78,8 @@ export function AppSidebar() {
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
           <div className="flex-1 overflow-hidden">
-            <p className="font-semibold truncate">Demo User</p>
-            <p className="text-xs text-muted-foreground truncate">demo.user@university.edu</p>
+            <p className="font-semibold truncate">{user.name}</p>
+            <p className="text-xs text-muted-foreground truncate">{user.email}</p>
           </div>
           <Link href="/login">
             <Button variant="outline" size="icon" aria-label="Log out">
