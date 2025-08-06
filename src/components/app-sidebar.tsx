@@ -17,7 +17,7 @@ import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 const menuItems = [
-  { href: '/', label: 'Home', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/upload', label: 'Upload Note', icon: Upload },
   { href: '#', label: 'My Notes', icon: BookUser },
   { href: '#', label: 'Profile', icon: User },
