@@ -3,9 +3,9 @@ import { courses } from '@/lib/courses';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Notebook } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { notes as allNotes } from '@/lib/data';
 import { SubjectTabs } from '@/components/subject-tabs';
+import { UserNav } from '@/components/user-nav';
 
 function getCourseBySlug(slug: string) {
   return courses.find((course) => course.slug === slug);
@@ -38,9 +38,7 @@ export default function SubjectNotesPage({ params }: { params: { course: string,
             <Notebook className="w-8 h-8" />
             <span className="text-2xl font-bold text-foreground">NoteShare</span>
         </Link>
-        <Button asChild variant="outline">
-            <Link href="/login">Login</Link>
-        </Button>
+        <UserNav />
       </header>
       <main className="p-4">
         <div className="container mx-auto">

@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
 import { ArrowRight, Notebook } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { UserNav } from '@/components/user-nav';
 
 function getCourseBySlug(slug: string) {
   return courses.find((course) => course.slug === slug);
@@ -30,9 +30,7 @@ export default function YearSelectionPage({ params }: { params: { course: string
             <Notebook className="w-8 h-8" />
             <span className="text-2xl font-bold text-foreground">NoteShare</span>
         </Link>
-        <Button asChild variant="outline">
-            <Link href="/login">Login</Link>
-        </Button>
+        <UserNav />
       </header>
       <main className="flex flex-col items-center justify-center p-4 text-center">
         <div className="container mx-auto">

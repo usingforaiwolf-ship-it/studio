@@ -11,6 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { UserNav } from '@/components/user-nav';
 
 function getBTechCourse() {
   return courses.find((course) => course.slug === 'btech');
@@ -36,9 +37,7 @@ export default function SpecializationSelectionPage() {
           <Notebook className="w-8 h-8" />
           <span className="text-2xl font-bold text-foreground">NoteShare</span>
         </Link>
-        <Button asChild variant="outline">
-          <Link href="/login">Login</Link>
-        </Button>
+        <UserNav />
       </header>
       <main className="flex flex-col items-center justify-center p-4 text-center">
         <div className="container mx-auto">
