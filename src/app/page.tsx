@@ -3,7 +3,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Share2, ArrowRight } from 'lucide-react';
+import { Notebook, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -26,7 +26,7 @@ export default function LandingPage() {
       <main className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
         <div className="flex flex-col items-center justify-center gap-6">
           <div className="flex items-center gap-4 text-primary">
-            <Share2 className="w-16 h-16" />
+            <Notebook className="w-16 h-16" />
           </div>
           <h1 className="text-5xl font-bold tracking-tight text-foreground">
             Welcome to NoteShare

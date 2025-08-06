@@ -3,7 +3,7 @@ import { courses } from '@/lib/courses';
 import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
-import { ArrowRight, Share2 } from 'lucide-react';
+import { ArrowRight, Notebook } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 function getCourseBySlug(slug: string) {
@@ -27,7 +27,7 @@ export default function YearSelectionPage({ params }: { params: { course: string
     <div className="bg-background min-h-screen">
        <header className="flex items-center justify-between p-4">
         <Link href="/" className="flex items-center gap-2 text-primary">
-            <Share2 className="w-8 h-8" />
+            <Notebook className="w-8 h-8" />
             <span className="text-2xl font-bold text-foreground">NoteShare</span>
         </Link>
         <Button asChild variant="outline">

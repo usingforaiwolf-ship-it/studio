@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Share2 } from "lucide-react"
+import { Notebook } from "lucide-react"
 import Link from "next/link"
 
 export default function LoginPage() {
@@ -16,7 +16,7 @@ export default function LoginPage() {
     <main className="flex items-center justify-center min-h-screen bg-background p-4">
       <div className="flex flex-col items-center justify-center gap-4">
         <Link href="/" className="flex items-center gap-2 text-primary">
-            <Share2 className="w-8 h-8" />
+            <Notebook className="w-8 h-8" />
             <span className="text-2xl font-bold text-foreground">NoteShare</span>
         </Link>
         <Card className="w-full max-w-sm">

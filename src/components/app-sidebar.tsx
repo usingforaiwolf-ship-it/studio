@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Upload, BookUser, User, LogOut, Share2, PanelLeft } from 'lucide-react';
+import { LayoutDashboard, Upload, BookUser, User, LogOut, Notebook, PanelLeft } from 'lucide-react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
@@ -32,7 +32,7 @@ export function AppSidebar() {
       <SidebarHeader className="border-b">
         <div className="flex items-center justify-between w-full">
             <Link href="/" className="flex items-center gap-2 text-foreground">
-                <Share2 className="w-8 h-8 text-primary" />
+                <Notebook className="w-8 h-8 text-primary" />
                 <h1 className="text-xl font-bold">NoteShare</h1>
             </Link>
             <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
