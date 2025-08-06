@@ -25,16 +25,16 @@ const menuItems = [
 
 export function AppSidebar() {
   const pathname = usePathname();
-  const { state, toggleSidebar } = useSidebar();
+  const { toggleSidebar } = useSidebar();
 
   return (
     <Sidebar>
       <SidebarHeader className="border-b">
         <div className="flex items-center justify-between w-full">
-            <div className="flex items-center gap-2">
+            <Link href="/" className="flex items-center gap-2 text-foreground">
                 <Share2 className="w-8 h-8 text-primary" />
                 <h1 className="text-xl font-bold">NoteShare</h1>
-            </div>
+            </Link>
             <Button variant="ghost" size="icon" className="md:hidden" onClick={toggleSidebar}>
               <PanelLeft />
             </Button>
@@ -44,19 +44,18 @@ export function AppSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href} passHref>
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  tooltip={{
-                    children: item.label,
-                    side: 'right',
-                  }}
-                  as="a"
-                >
-                  <item.icon />
-                  <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
+              <SidebarMenuButton
+                as="a"
+                href={item.href}
+                isActive={pathname === item.href}
+                tooltip={{
+                  children: item.label,
+                  side: 'right',
+                }}
+              >
+                <item.icon />
+                <span>{item.label}</span>
+              </SidebarMenuButton>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
