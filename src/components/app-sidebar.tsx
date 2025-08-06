@@ -67,7 +67,7 @@ export function AppSidebar() {
               <SidebarMenuButton
                 as="a"
                 href={item.href}
-                isActive={pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/')}
+                isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
                 tooltip={{
                   children: item.label,
                   side: 'right',
