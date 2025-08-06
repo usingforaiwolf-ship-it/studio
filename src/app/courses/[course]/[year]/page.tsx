@@ -3,7 +3,7 @@
 
 import { courses } from '@/lib/courses';
 import { notFound } from 'next/navigation';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import Link from 'next/link';
 import { Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -83,10 +83,7 @@ export default function SubjectNotesPage({ params }: { params: { course: string,
                     <CardContent className="pt-6">
                       <div className="text-center text-muted-foreground">
                         <h3 className="text-xl font-semibold mb-2">No notes found for {selectedSubject}.</h3>
-                        <p>Be the first one to upload a note for this subject!</p>
-                        <Button asChild className="mt-4">
-                            <Link href="/upload">Upload Note</Link>
-                        </Button>
+                        <p>Check back later for new notes!</p>
                       </div>
                     </CardContent>
                   </Card>
