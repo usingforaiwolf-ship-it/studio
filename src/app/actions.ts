@@ -5,7 +5,7 @@ import { suggestTags, type SuggestTagsInput } from '@/ai/flows/suggest-tags';
 import { z } from 'zod';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { AuthError } from 'firebase/auth';
+import { FirebaseError } from 'firebase/app';
 
 const suggestTagsSchema = z.object({
   description: z.string().min(10, { message: 'Description must be at least 10 characters long.' }),
@@ -81,7 +81,7 @@ export async function authenticate(
     await signInWithEmailAndPassword(auth, email, password);
     return { success: true }
   } catch (error) {
-    if (error instanceof AuthError) {
+    if (error instanceof FirebaseError) {
       switch (error.code) {
         case 'auth/invalid-credential':
           return { error: 'Invalid credentials. Please check your email and password.' };
