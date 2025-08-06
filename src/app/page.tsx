@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Share2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useRef } from 'react';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const courses = [
   {
@@ -33,6 +34,9 @@ export default function LandingPage() {
 
   return (
     <div className="bg-background">
+      <header className="absolute top-0 right-0 p-4">
+        <ThemeToggle />
+      </header>
       <main className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
         <div className="flex flex-col items-center justify-center gap-6">
           <div className="flex items-center gap-4 text-primary">
