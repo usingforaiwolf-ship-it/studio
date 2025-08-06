@@ -7,41 +7,7 @@ import { Share2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { useRef } from 'react';
 import { ThemeToggle } from '@/components/theme-toggle';
-
-const courses = [
-  {
-    name: 'B.Tech',
-    description: 'Bachelor of Technology',
-  },
-  {
-    name: 'BCA',
-    description: 'Bachelor of Computer Applications',
-  },
-  {
-    name: 'MCA',
-    description: 'Master of Computer Applications',
-  },
-  {
-    name: 'B.Des',
-    description: 'Bachelor of Design',
-  },
-  {
-    name: 'B.Com',
-    description: 'Bachelor of Commerce',
-  },
-  {
-    name: 'BBA',
-    description: 'Bachelor of Business Administration',
-  },
-  {
-    name: 'MBA',
-    description: 'Master of Business Administration',
-  },
-  {
-    name: 'Diploma',
-    description: 'Diploma Program',
-  },
-];
+import { courses } from '@/lib/courses';
 
 export default function LandingPage() {
   const selectionRef = useRef<HTMLDivElement>(null);
@@ -85,7 +51,7 @@ export default function LandingPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {courses.map((course) => (
-              <Link href="/login" key={course.name}>
+              <Link href={`/courses/${course.slug}`} key={course.name}>
                 <Card className="text-left h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer">
                   <CardHeader>
                     <CardTitle className="text-xl">{course.name}</CardTitle>
