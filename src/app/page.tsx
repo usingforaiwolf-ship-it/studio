@@ -21,6 +21,26 @@ const courses = [
     name: 'MCA',
     description: 'Master of Computer Applications',
   },
+  {
+    name: 'B.Des',
+    description: 'Bachelor of Design',
+  },
+  {
+    name: 'B.Com',
+    description: 'Bachelor of Commerce',
+  },
+  {
+    name: 'BBA',
+    description: 'Bachelor of Business Administration',
+  },
+  {
+    name: 'MBA',
+    description: 'Master of Business Administration',
+  },
+  {
+    name: 'Diploma',
+    description: 'Diploma Program',
+  },
 ];
 
 export default function LandingPage() {
@@ -62,7 +82,7 @@ export default function LandingPage() {
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground mb-12">
             Choose your academic program to find relevant notes.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {courses.map((course) => (
               <Link href="/dashboard" key={course.name}>
                 <Card className="text-left h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer">
