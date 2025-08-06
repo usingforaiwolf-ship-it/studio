@@ -73,7 +73,7 @@ export default function DashboardPage() {
                 <Button asChild variant="outline">
                   <Link href="/upload">
                     <Upload className="mr-2 h-4 w-4" />
-                    Access Note
+                    Upload Note
                   </Link>
                 </Button>
               )}
