@@ -32,7 +32,7 @@ export default function LandingPage() {
             Welcome to NoteShare
           </h1>
           <p className="max-w-2xl text-lg text-muted-foreground">
-            What will you achieve today?
+            A collaborative note-sharing platform for university students to easily upload, categorize, and download academic notes.
           </p>
           <Button size="lg" onClick={handleScroll}>
             Get Started
