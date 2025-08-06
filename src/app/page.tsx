@@ -5,58 +5,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Share2, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useRef } from 'react';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-
-const features = [
-  {
-    title: 'Wiki',
-    description: 'Organize your knowledge and create a personal wiki for your subjects.',
-    image: {
-      src: 'https://placehold.co/600x400.png',
-      alt: 'Wiki feature illustration',
-      hint: 'knowledge base',
-    },
-  },
-  {
-    title: 'Planner',
-    description: 'Plan your study schedule and track your academic progress.',
-    image: {
-      src: 'https://placehold.co/600x400.png',
-      alt: 'Planner feature illustration',
-      hint: 'schedule checklist',
-    },
-  },
-  {
-    title: 'Docs',
-    description: 'Create and collaborate on documents and assignments with peers.',
-    image: {
-      src: 'https://placehold.co/600x400.png',
-      alt: 'Docs feature illustration',
-      hint: 'documents collaboration',
-    },
-  },
-    {
-    title: 'Class Notes',
-    description: 'Easily upload, categorize, and access your class notes from anywhere.',
-    image: {
-      src: 'https://placehold.co/600x400.png',
-      alt: 'Class notes feature illustration',
-      hint: 'notebook lecture',
-    },
-  },
-  {
-    title: 'Research',
-    description: 'Gather and manage research materials for your projects and papers.',
-    image: {
-      src: 'https://placehold.co/600x400.png',
-      alt: 'Research feature illustration',
-      hint: 'research analysis',
-    },
-  },
-];
 
 const courses = [
   {
@@ -124,38 +74,6 @@ export default function LandingPage() {
           </Button>
         </div>
       </main>
-
-      <section className="py-20 px-4">
-        <div className="container mx-auto">
-          <Carousel
-            opts={{
-              align: 'start',
-              loop: true,
-            }}
-            className="w-full"
-          >
-            <CarouselContent>
-              {features.map((feature, index) => (
-                <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                  <div className="p-1">
-                    <Card className="h-full overflow-hidden">
-                      <CardContent className="flex flex-col items-center justify-center p-6 aspect-video">
-                        <Image 
-                           data-ai-hint={feature.image.hint}
-                           src={feature.image.src} alt={feature.image.alt} width={600} height={400} className="rounded-lg object-cover mb-4" />
-                        <CardTitle className="text-2xl mb-2">{feature.title}</CardTitle>
-                        <p className="text-muted-foreground text-center">{feature.description}</p>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
-        </div>
-      </section>
 
       <section ref={selectionRef} className="py-20 px-4 bg-secondary/50">
         <div className="container mx-auto text-center">
