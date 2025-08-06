@@ -40,7 +40,7 @@ export default function LandingPage() {
         </div>
       </main>
 
-      <section ref={selectionRef} className="py-20 px-4 bg-secondary/50">
+      <section ref={selectionRef} className="py-20 px-4 bg-card">
         <div className="container mx-auto text-center">
           <h2 className="text-4xl font-bold tracking-tight mb-4">
             Select Your Course
@@ -51,7 +51,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {courses.map((course) => (
               <Link href={`/courses/${course.slug}`} key={course.name}>
-                <Card className="text-left h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer">
+                <Card className="text-left h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer bg-secondary/50">
                   <CardHeader>
                     <CardTitle className="text-xl">{course.name}</CardTitle>
                   </CardHeader>
