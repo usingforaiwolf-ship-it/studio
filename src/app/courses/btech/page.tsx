@@ -3,11 +3,23 @@ import { courses } from '@/lib/courses';
 import { notFound } from 'next/navigation';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Link from 'next/link';
-import { ArrowRight, Notebook } from 'lucide-react';
+import { Notebook, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 function getBTechCourse() {
   return courses.find((course) => course.slug === 'btech');
+}
+
+function getOrdinal(n: number) {
+    const s = ["th", "st", "nd", "rd"];
+    const v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
 export default function SpecializationSelectionPage() {
@@ -34,25 +46,37 @@ export default function SpecializationSelectionPage() {
             {course.name}
           </h1>
           <p className="max-w-2xl mx-auto text-lg text-muted-foreground mb-12">
-            Select your specialization.
+            Select your specialization and year.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             {course.specializations.map((spec) => (
-              <Link href={`/courses/btech/${spec.slug}`} key={spec.slug}>
-                <Card className="text-left h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer">
-                  <CardHeader>
-                    <CardTitle className="text-xl">{spec.name}</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-muted-foreground mb-4 text-sm">
-                      {spec.description}
-                    </p>
-                    <div className="flex justify-end mt-auto">
-                      <ArrowRight className="text-primary" />
-                    </div>
-                  </CardContent>
-                </Card>
-              </Link>
+              <Card key={spec.slug} className="text-left h-full flex flex-col">
+                <CardHeader>
+                  <CardTitle className="text-xl">{spec.name}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow flex flex-col">
+                  <p className="text-muted-foreground mb-4 text-sm flex-grow">
+                    {spec.description}
+                  </p>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button className="w-full mt-auto">
+                        Select Year
+                        <ChevronDown className="ml-2 h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="w-56">
+                      {spec.years.map((year) => (
+                        <DropdownMenuItem key={year.year} asChild>
+                          <Link href={`/courses/btech/${spec.slug}/${year.year}`}>
+                            {getOrdinal(year.year)} Year
+                          </Link>
+                        </DropdownMenuItem>
+                      ))}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
