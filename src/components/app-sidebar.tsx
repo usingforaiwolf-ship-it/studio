@@ -16,12 +16,10 @@ import { usePathname, useRouter } from 'next/navigation';
 import { LayoutDashboard, Files, BookUser, User, LogOut, Notebook, PanelLeft, Upload, Loader2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
-import { useAuthState } from 'react-firebase-hooks/auth';
 import { auth } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
+import { useAuth } from '@/hooks/use-auth';
 
-// For now, admin is hardcoded. In a real app, this would be a custom claim in Firebase.
-const ADMIN_EMAIL = 'admin@example.com';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, adminOnly: false },
@@ -35,14 +33,13 @@ export function AppSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const { toggleSidebar } = useSidebar();
-  const [user, loading] = useAuthState(auth);
+  const { user, loading, isAdmin } = useAuth();
 
   const handleLogout = async () => {
     await signOut(auth);
     router.push('/login');
   };
 
-  const isAdmin = user?.email === ADMIN_EMAIL;
   const availableMenuItems = menuItems.filter(item => !item.adminOnly || (item.adminOnly && isAdmin));
   const displayName = user?.displayName || user?.email?.split('@')[0] || 'User';
   const fallback = displayName.charAt(0).toUpperCase();

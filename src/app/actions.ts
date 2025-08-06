@@ -82,6 +82,8 @@ export async function authenticate(
     const password = formData.get('password') as string;
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
 
+    // This is a client-side action, we can't reliably check claims here without a token.
+    // The redirect logic should handle this, but we'll keep the email check for the initial redirect.
     if (userCredential.user.email === ADMIN_EMAIL) {
       return { success: true, redirectTo: '/dashboard' };
     }

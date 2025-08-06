@@ -1,8 +1,6 @@
 
 'use client';
 
-import { useAuthState } from 'react-firebase-hooks/auth';
-import { auth } from '@/lib/firebase';
 import { DashboardLayout } from '@/components/dashboard-layout';
 import {
   Card,
@@ -15,12 +13,10 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { Files, Upload } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-
-// For now, admin is hardcoded. In a real app, this would be a custom claim in Firebase.
-const ADMIN_EMAIL = 'admin@example.com';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function DashboardPage() {
-  const [user, loading] = useAuthState(auth);
+  const { user, loading, isAdmin } = useAuth();
 
   if (loading) {
     return (
@@ -37,7 +33,6 @@ export default function DashboardPage() {
     );
   }
 
-  const isAdmin = user?.email === ADMIN_EMAIL;
   const firstName = user?.displayName?.split(' ')[0] || user?.email?.split('@')[0] || 'User';
 
   return (
