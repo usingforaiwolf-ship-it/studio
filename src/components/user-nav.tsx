@@ -29,14 +29,14 @@ export function UserNav() {
 
   if (!user) {
     return (
-      <Button asChild variant="outline">
+      <Button asChild>
         <Link href="/login">Login</Link>
       </Button>
     );
   }
 
-  const firstName = user.displayName?.split(' ')[0] || user.email?.split('@')[0] || 'User';
-  const fallback = firstName.charAt(0).toUpperCase();
+  const displayName = user.displayName || user.email?.split('@')[0] || 'User';
+  const fallback = displayName.charAt(0).toUpperCase();
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -52,7 +52,7 @@ export function UserNav() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
           <Avatar className="h-10 w-10">
-            <AvatarImage src={user.photoURL || `https://placehold.co/100x100.png`} alt={firstName} />
+            <AvatarImage src={user.photoURL || `https://placehold.co/100x100.png`} alt={displayName} />
             <AvatarFallback>{fallback}</AvatarFallback>
           </Avatar>
         </Button>
@@ -60,7 +60,7 @@ export function UserNav() {
       <DropdownMenuContent className="w-56" align="end" forceMount>
         <DropdownMenuLabel className="font-normal">
           <div className="flex flex-col space-y-1">
-            <p className="text-sm font-medium leading-none">{user.displayName}</p>
+            <p className="text-sm font-medium leading-none">{displayName}</p>
             <p className="text-xs leading-none text-muted-foreground">
               {user.email}
             </p>

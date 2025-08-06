@@ -13,7 +13,7 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { Files, Upload, Loader2 } from 'lucide-react';
+import { Files, Upload } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 // For now, admin is hardcoded. In a real app, this would be a custom claim in Firebase.
