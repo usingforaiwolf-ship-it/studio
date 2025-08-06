@@ -1,0 +1,148 @@
+import type { Note } from './definitions';
+
+export const notes: Note[] = [
+  {
+    id: '1',
+    title: 'Introduction to Algorithms',
+    description: 'Comprehensive notes covering the first half of the course, including sorting algorithms, data structures, and complexity analysis.',
+    subject: 'Computer Science',
+    tags: ['algorithms', 'data structures', 'MIT'],
+    uploader: {
+      name: 'Jane Doe',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-26',
+    file: {
+      name: 'CS101_intro_algos.pdf',
+      url: '#',
+      type: 'PDF',
+    },
+    version: 1,
+  },
+  {
+    id: '2',
+    title: 'Calculus II Lecture Notes',
+    description: 'Complete lecture notes for Calculus II, focusing on integration techniques, sequences, and series.',
+    subject: 'Mathematics',
+    tags: ['calculus', 'integration', 'series'],
+    uploader: {
+      name: 'John Smith',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-25',
+    file: {
+      name: 'MATH202_notes.docx',
+      url: '#',
+      type: 'DOCX',
+    },
+    version: 2,
+  },
+  {
+    id: '3',
+    title: 'Organic Chemistry Reactions',
+    description: 'A summary sheet of key reactions and mechanisms in introductory organic chemistry.',
+    subject: 'Chemistry',
+    tags: ['organic chemistry', 'reactions', 'mechanisms'],
+    uploader: {
+      name: 'Emily White',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-24',
+    file: {
+      name: 'CHEM250_reactions.pdf',
+      url: '#',
+      type: 'PDF',
+    },
+    version: 1,
+  },
+  {
+    id: '4',
+    title: 'Physics 101: Kinematics',
+    description: 'Notes on 1D and 2D kinematics, including equations of motion and projectile motion.',
+    subject: 'Physics',
+    tags: ['kinematics', 'motion', 'newtonian physics'],
+    uploader: {
+      name: 'Michael Brown',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-22',
+    file: {
+      name: 'PHYS101_kinematics_notes.txt',
+      url: '#',
+      type: 'TXT',
+    },
+    version: 1,
+  },
+  {
+    id: '5',
+    title: 'World History: The Middle Ages',
+    description: 'Detailed study guide for the midterm exam on the European Middle Ages.',
+    subject: 'History',
+    tags: ['middle ages', 'europe', 'feudalism'],
+    uploader: {
+      name: 'Sarah Green',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-21',
+    file: {
+      name: 'HIST110_midterm_guide.pdf',
+      url: '#',
+      type: 'PDF',
+    },
+    version: 3,
+  },
+  {
+    id: '6',
+    title: 'Cell Biology Diagram',
+    description: 'A hand-drawn diagram of an animal cell with all organelles labeled.',
+    subject: 'Biology',
+    tags: ['cell biology', 'organelles', 'diagram'],
+    uploader: {
+      name: 'David Lee',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-20',
+    file: {
+      name: 'animal_cell.png',
+      url: '#',
+      type: 'PNG',
+    },
+    version: 1,
+  },
+  {
+    id: '7',
+    title: 'Microeconomics Problem Set',
+    description: 'Problem set with solutions covering supply and demand, market equilibrium, and elasticity.',
+    subject: 'Economics',
+    tags: ['microeconomics', 'supply and demand', 'elasticity'],
+    uploader: {
+      name: 'Laura Chen',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-19',
+    file: {
+      name: 'ECON101_pset1_solutions.docx',
+      url: '#',
+      type: 'DOCX',
+    },
+    version: 1,
+  },
+  {
+    id: '8',
+    title: 'Intro to Psychology: Key Terms',
+    description: 'Flashcard-style notes of key terminology from the first three chapters.',
+    subject: 'Psychology',
+    tags: ['psychology', 'terminology', 'introduction'],
+    uploader: {
+      name: 'Chris Taylor',
+      avatarUrl: 'https://placehold.co/100x100.png',
+    },
+    uploadDate: '2023-10-18',
+    file: {
+      name: 'PSYCH100_key_terms.pdf',
+      url: '#',
+      type: 'PDF',
+    },
+    version: 2,
+  },
+];
