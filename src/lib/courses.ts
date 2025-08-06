@@ -11,39 +11,6 @@ export type Course = {
 
 export const courses: Course[] = [
   {
-    name: 'B.Tech CSE',
-    description: 'Computer Science & Engineering',
-    slug: 'btech-cse',
-    years: [
-        { year: 1, subjects: ['Physics', 'Chemistry', 'Maths-I', 'Programming in C'] },
-        { year: 2, subjects: ['Data Structures', 'Algorithms', 'Maths-II', 'Digital Electronics'] },
-        { year: 3, subjects: ['Operating Systems', 'DBMS', 'Computer Networks', 'Compiler Design'] },
-        { year: 4, subjects: ['AI', 'Machine Learning', 'Cyber Security', 'Project Work'] },
-    ]
-  },
-  {
-    name: 'B.Tech AI',
-    description: 'Artificial Intelligence & Data Science',
-    slug: 'btech-ai',
-    years: [
-        { year: 1, subjects: ['Python Programming', 'Linear Algebra', 'Calculus', 'Intro to AI'] },
-        { year: 2, subjects: ['Data Structures', 'Probability & Statistics', 'Machine Learning', 'NLP'] },
-        { year: 3, subjects: ['Deep Learning', 'Computer Vision', 'Reinforcement Learning', 'Big Data Analytics'] },
-        { year: 4, subjects: ['AI Ethics', 'Advanced NLP', 'AI in Robotics', 'Capstone Project'] },
-    ]
-  },
-  {
-    name: 'B.Tech IT',
-    description: 'Information Technology',
-    slug: 'btech-it',
-    years: [
-        { year: 1, subjects: ['Intro to IT', 'C Programming', 'Digital Logic', 'Communication Skills'] },
-        { year: 2, subjects: ['Data Structures', 'Web Development', 'Object Oriented Programming', 'DBMS'] },
-        { year: 3, subjects: ['Computer Networks', 'Software Engineering', 'Information Security', 'Cloud Computing'] },
-        { year: 4, subjects: ['Mobile Applications', 'E-Commerce', 'Data Warehousing', 'Final Project'] },
-    ]
-  },
-  {
     name: 'BCA',
     description: 'Bachelor of Computer Applications',
     slug: 'bca',

@@ -2,7 +2,7 @@
 import type { Note } from './definitions';
 
 export const notes: Note[] = [
-  // B.Tech Year 1
+  // B.Tech Year 1 (Now removed from courses, but data can remain for reference or future use)
   {
     id: 'btech-1-physics-1',
     title: 'Mechanics & Waves',
@@ -47,7 +47,6 @@ export const notes: Note[] = [
     file: { name: 'BTECH_Y1_C_Programming_1.pdf', url: '#', type: 'PDF' },
     version: 1,
   },
-  // B.Tech Year 2
   {
     id: 'btech-2-ds-1',
     title: 'Linked Lists Explained',
@@ -68,6 +67,50 @@ export const notes: Note[] = [
     uploader: { name: 'Sneha Gupta', avatarUrl: 'https://placehold.co/100x100.png' },
     uploadDate: '2024-02-15',
     file: { name: 'BTECH_Y2_Algos_Sorting.docx', url: '#', type: 'DOCX' },
+    version: 1,
+  },
+  {
+    id: 'btech-3-os-1',
+    title: 'Process Synchronization',
+    description: 'Notes on semaphores, mutexes, and monitors.',
+    subject: 'Operating Systems',
+    tags: ['os', 'synchronization', 'semaphores'],
+    uploader: { name: 'Jane Doe', avatarUrl: 'https://placehold.co/100x100.png' },
+    uploadDate: '2023-10-01',
+    file: { name: 'BTECH_Y3_OS_Sync.pdf', url: '#', type: 'PDF' },
+    version: 1,
+  },
+  {
+    id: 'btech-3-dbms-1',
+    title: 'SQL Joins Explained',
+    description: 'A detailed guide to different types of SQL joins with examples.',
+    subject: 'DBMS',
+    tags: ['dbms', 'sql', 'joins'],
+    uploader: { name: 'John Smith', avatarUrl: 'https://placehold.co/100x100.png' },
+    uploadDate: '2023-10-05',
+    file: { name: 'BTECH_Y3_DBMS_Joins.docx', url: '#', type: 'DOCX' },
+    version: 1,
+  },
+  {
+    id: 'btech-4-ai-1',
+    title: 'Search Algorithms in AI',
+    description: 'Covers BFS, DFS, A* search algorithms.',
+    subject: 'AI',
+    tags: ['ai', 'search', 'algorithms'],
+    uploader: { name: 'Emily White', avatarUrl: 'https://placehold.co/100x100.png' },
+    uploadDate: '2024-03-10',
+    file: { name: 'BTECH_Y4_AI_Search.pdf', url: '#', type: 'PDF' },
+    version: 1,
+  },
+  {
+    id: 'btech-4-ml-1',
+    title: 'Introduction to Neural Networks',
+    description: 'Basic concepts of perceptrons and multi-layer perceptrons.',
+    subject: 'Machine Learning',
+    tags: ['ml', 'neural networks', 'perceptron'],
+    uploader: { name: 'Michael Brown', avatarUrl: 'https://placehold.co/100x100.png' },
+    uploadDate: '2024-03-15',
+    file: { name: 'BTECH_Y4_ML_NN.pdf', url: '#', type: 'PDF' },
     version: 1,
   },
   // B.Des Year 1
@@ -116,51 +159,7 @@ export const notes: Note[] = [
     file: { name: 'BCOM_Y1_ContractAct.pdf', url: '#', type: 'PDF' },
     version: 1
   },
-   // B.Tech Year 3
-  {
-    id: 'btech-3-os-1',
-    title: 'Process Synchronization',
-    description: 'Notes on semaphores, mutexes, and monitors.',
-    subject: 'Operating Systems',
-    tags: ['os', 'synchronization', 'semaphores'],
-    uploader: { name: 'Jane Doe', avatarUrl: 'https://placehold.co/100x100.png' },
-    uploadDate: '2023-10-01',
-    file: { name: 'BTECH_Y3_OS_Sync.pdf', url: '#', type: 'PDF' },
-    version: 1,
-  },
-  {
-    id: 'btech-3-dbms-1',
-    title: 'SQL Joins Explained',
-    description: 'A detailed guide to different types of SQL joins with examples.',
-    subject: 'DBMS',
-    tags: ['dbms', 'sql', 'joins'],
-    uploader: { name: 'John Smith', avatarUrl: 'https://placehold.co/100x100.png' },
-    uploadDate: '2023-10-05',
-    file: { name: 'BTECH_Y3_DBMS_Joins.docx', url: '#', type: 'DOCX' },
-    version: 1,
-  },
-  {
-    id: 'btech-4-ai-1',
-    title: 'Search Algorithms in AI',
-    description: 'Covers BFS, DFS, A* search algorithms.',
-    subject: 'AI',
-    tags: ['ai', 'search', 'algorithms'],
-    uploader: { name: 'Emily White', avatarUrl: 'https://placehold.co/100x100.png' },
-    uploadDate: '2024-03-10',
-    file: { name: 'BTECH_Y4_AI_Search.pdf', url: '#', type: 'PDF' },
-    version: 1,
-  },
-  {
-    id: 'btech-4-ml-1',
-    title: 'Introduction to Neural Networks',
-    description: 'Basic concepts of perceptrons and multi-layer perceptrons.',
-    subject: 'Machine Learning',
-    tags: ['ml', 'neural networks', 'perceptron'],
-    uploader: { name: 'Michael Brown', avatarUrl: 'https://placehold.co/100x100.png' },
-    uploadDate: '2024-03-15',
-    file: { name: 'BTECH_Y4_ML_NN.pdf', url: '#', type: 'PDF' },
-    version: 1,
-  },
+   // BCA Year 2
   {
     id: 'bca-2-java-1',
     title: 'Object-Oriented Programming in Java',
@@ -172,6 +171,30 @@ export const notes: Note[] = [
     file: { name: 'BCA_Y2_Java_OOP.pdf', url: '#', type: 'PDF' },
     version: 1,
   },
+  {
+    id: 'bca-1-c-1',
+    title: 'Intro to C Programming',
+    description: 'Fundamentals of C, including variables, data types, and control structures.',
+    subject: 'Programming in C',
+    tags: ['c', 'programming', 'basics'],
+    uploader: { name: 'Chris Evans', avatarUrl: 'https://placehold.co/100x100.png' },
+    uploadDate: '2023-09-15',
+    file: { name: 'BCA_Y1_C_Intro.pdf', url: '#', type: 'PDF' },
+    version: 1,
+  },
+  // MCA
+   {
+    id: 'mca-1-adv-ds-1',
+    title: 'Advanced Data Structures',
+    description: 'Notes on graphs, trees, and heaps.',
+    subject: 'Advanced Data Structures',
+    tags: ['data structures', 'graphs', 'trees'],
+    uploader: { name: 'Tina Fey', avatarUrl: 'https://placehold.co/100x100.png' },
+    uploadDate: '2024-01-20',
+    file: { name: 'MCA_Y1_Adv_DS.pdf', url: '#', type: 'PDF' },
+    version: 1,
+  },
+  // MBA
   {
     id: 'mba-1-finance-1',
     title: 'Financial Ratios Analysis',
