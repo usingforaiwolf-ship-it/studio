@@ -3,7 +3,7 @@
 
 import { suggestTags, type SuggestTagsInput } from '@/ai/flows/suggest-tags';
 import { z } from 'zod';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { FirebaseError } from 'firebase/app';
 
@@ -91,6 +91,47 @@ export async function authenticate(
           return { error: 'Incorrect password. Please try again.' };
         default:
           return { error: 'An unknown authentication error occurred.' };
+      }
+    }
+    return { error: 'An unexpected error occurred. Please try again.' };
+  }
+}
+
+const signUpSchema = z.object({
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters long"),
+});
+
+export async function signUp(
+  prevState: { error: string | undefined } | undefined,
+  formData: FormData,
+) {
+  const validatedFields = signUpSchema.safeParse(Object.fromEntries(formData));
+
+  if (!validatedFields.success) {
+    return { error: Object.values(validatedFields.error.flatten().fieldErrors).flat().join(', ') };
+  }
+
+  const { email, password } = validatedFields.data;
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    // We could also update the user's profile with displayName here
+    // await updateProfile(userCredential.user, { displayName: `${firstName} ${lastName}` });
+    return { success: true }
+  } catch (error) {
+    if (error instanceof FirebaseError) {
+      switch (error.code) {
+        case 'auth/email-already-in-use':
+          return { error: 'This email is already registered.' };
+        case 'auth/invalid-email':
+          return { error: 'Please enter a valid email address.' };
+        case 'auth/weak-password':
+          return { error: 'The password is too weak. Please use at least 6 characters.' };
+        default:
+          return { error: 'An unknown error occurred during sign-up.' };
       }
     }
     return { error: 'An unexpected error occurred. Please try again.' };
