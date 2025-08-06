@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/select";
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
-import { PlusCircle } from 'lucide-react';
+import { Files } from 'lucide-react';
 
 
 export default function DashboardPage() {
@@ -47,9 +47,9 @@ export default function DashboardPage() {
               </SelectContent>
             </Select>
             <Button asChild className="hidden md:flex">
-              <Link href="/upload">
-                <PlusCircle className="mr-2 h-4 w-4" />
-                Upload
+              <Link href="/courses/btech">
+                <Files className="mr-2 h-4 w-4" />
+                Access Notes
               </Link>
             </Button>
           </div>

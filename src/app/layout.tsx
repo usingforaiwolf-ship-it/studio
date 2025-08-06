@@ -6,7 +6,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
   title: 'NoteShare',
-  description: 'A collaborative note-sharing platform for university students to easily upload, categorize, and download academic notes.',
+  description: 'A collaborative note-sharing platform for university students to easily access, categorize, and download academic notes.',
 };
 
 export default function RootLayout({

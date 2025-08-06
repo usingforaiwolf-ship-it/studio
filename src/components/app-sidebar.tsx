@@ -12,13 +12,13 @@ import {
 } from '@/components/ui/sidebar';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Upload, BookUser, User, LogOut, Notebook, PanelLeft } from 'lucide-react';
+import { LayoutDashboard, Files, BookUser, User, LogOut, Notebook, PanelLeft } from 'lucide-react';
 import { Button } from './ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { href: '/upload', label: 'Upload Note', icon: Upload },
+  { href: '/courses/btech', label: 'Access Notes', icon: Files },
   { href: '#', label: 'My Notes', icon: BookUser },
   { href: '#', label: 'Profile', icon: User },
 ];
@@ -47,7 +47,7 @@ export function AppSidebar() {
               <SidebarMenuButton
                 as="a"
                 href={item.href}
-                isActive={pathname === item.href}
+                isActive={pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/')}
                 tooltip={{
                   children: item.label,
                   side: 'right',
