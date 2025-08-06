@@ -25,7 +25,7 @@ const ADMIN_EMAIL = 'admin@example.com';
 
 const menuItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, adminOnly: false },
-  { href: '/courses/btech', label: 'Access Notes', icon: Files, adminOnly: false },
+  { href: '/courses/btech-cse', label: 'Access Notes', icon: Files, adminOnly: false },
   { href: '/upload', label: 'Upload Note', icon: Upload, adminOnly: true },
   { href: '#', label: 'My Notes', icon: BookUser, adminOnly: false },
   { href: '#', label: 'Profile', icon: User, adminOnly: false },

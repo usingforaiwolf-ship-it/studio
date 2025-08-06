@@ -64,7 +64,7 @@ export default function DashboardPage() {
             </CardHeader>
             <CardContent className="flex flex-col sm:flex-row gap-4">
               <Button asChild>
-                <Link href="/courses/btech">
+                <Link href="/courses/btech-cse">
                   <Files className="mr-2 h-4 w-4" />
                   Access Notes
                 </Link>
