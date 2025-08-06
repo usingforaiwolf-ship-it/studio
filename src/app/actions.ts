@@ -3,7 +3,7 @@
 
 import { suggestTags, type SuggestTagsInput } from '@/ai/flows/suggest-tags';
 import { z } from 'zod';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { FirebaseError } from 'firebase/app';
 
@@ -114,12 +114,11 @@ export async function signUp(
     return { error: Object.values(validatedFields.error.flatten().fieldErrors).flat().join(', ') };
   }
 
-  const { email, password } = validatedFields.data;
+  const { firstName, lastName, email, password } = validatedFields.data;
 
   try {
-    await createUserWithEmailAndPassword(auth, email, password);
-    // We could also update the user's profile with displayName here
-    // await updateProfile(userCredential.user, { displayName: `${firstName} ${lastName}` });
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    await updateProfile(userCredential.user, { displayName: `${firstName} ${lastName}` });
     return { success: true }
   } catch (error) {
     if (error instanceof FirebaseError) {
