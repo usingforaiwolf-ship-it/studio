@@ -20,7 +20,10 @@ export default function LandingPage() {
 
   return (
     <div className="bg-background">
-      <header className="absolute top-0 right-0 p-4">
+      <header className="absolute top-0 right-0 p-4 flex items-center gap-4">
+        <Button asChild variant="outline">
+            <Link href="/login">Login</Link>
+        </Button>
         <ThemeToggle />
       </header>
       <main className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
