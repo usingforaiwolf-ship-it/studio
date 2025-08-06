@@ -3,6 +3,9 @@
 
 import { suggestTags, type SuggestTagsInput } from '@/ai/flows/suggest-tags';
 import { z } from 'zod';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '@/lib/firebase';
+import { AuthError } from 'firebase/auth';
 
 const suggestTagsSchema = z.object({
   description: z.string().min(10, { message: 'Description must be at least 10 characters long.' }),
@@ -66,4 +69,30 @@ export async function uploadNote(prevState: any, formData: FormData) {
     await new Promise(resolve => setTimeout(resolve, 1000));
     
     return { message: "Note uploaded successfully!" };
+}
+
+export async function authenticate(
+  prevState: { error: string | undefined } | undefined,
+  formData: FormData,
+) {
+  try {
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+    await signInWithEmailAndPassword(auth, email, password);
+    return { success: true }
+  } catch (error) {
+    if (error instanceof AuthError) {
+      switch (error.code) {
+        case 'auth/invalid-credential':
+          return { error: 'Invalid credentials. Please check your email and password.' };
+        case 'auth/user-not-found':
+          return { error: 'No user found with this email.' };
+        case 'auth/wrong-password':
+          return { error: 'Incorrect password. Please try again.' };
+        default:
+          return { error: 'An unknown authentication error occurred.' };
+      }
+    }
+    return { error: 'An unexpected error occurred. Please try again.' };
+  }
 }

@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Button } from "@/components/ui/button"
 import {
   Card,
@@ -8,10 +11,45 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Notebook } from "lucide-react"
+import { Notebook, Loader2 } from "lucide-react"
 import Link from "next/link"
+import { useFormState, useFormStatus } from "react-dom";
+import { authenticate } from "@/app/actions";
+import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
+function LoginButton() {
+    const { pending } = useFormStatus();
+    return (
+        <Button type="submit" className="w-full" disabled={pending}>
+            {pending ? <Loader2 className="animate-spin" /> : 'Login'}
+        </Button>
+    )
+}
 
 export default function LoginPage() {
+  const [state, dispatch] = useFormState(authenticate, undefined);
+  const { toast } = useToast();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (state?.error) {
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description: state.error,
+      });
+    }
+    if (state?.success) {
+        toast({
+            title: 'Login Successful',
+            description: 'Welcome back!',
+        });
+        router.push('/dashboard');
+    }
+  }, [state, toast, router]);
+
   return (
     <main className="flex items-center justify-center min-h-screen bg-background p-4">
       <div className="flex flex-col items-center justify-center gap-4">
@@ -27,12 +65,13 @@ export default function LoginPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid gap-4">
+            <form action={dispatch} className="grid gap-4">
               <div className="grid gap-2">
                 <Label htmlFor="email">Email</Label>
                 <Input
                   id="email"
                   type="email"
+                  name="email"
                   placeholder="m@example.com"
                   required
                 />
@@ -47,15 +86,13 @@ export default function LoginPage() {
                     Forgot your password?
                   </Link>
                 </div>
-                <Input id="password" type="password" required />
+                <Input id="password" name="password" type="password" required />
               </div>
-              <Button type="submit" className="w-full" asChild>
-                <Link href="/dashboard">Login</Link>
-              </Button>
+              <LoginButton />
               <Button variant="outline" className="w-full">
                 Login with Google
               </Button>
-            </div>
+            </form>
             <div className="mt-4 text-center text-sm">
               Don&apos;t have an account?{" "}
               <Link href="/signup" className="underline">
