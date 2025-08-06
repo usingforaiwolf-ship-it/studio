@@ -38,7 +38,7 @@ export default function DashboardPage() {
   }
 
   const isAdmin = user?.email === ADMIN_EMAIL;
-  const displayName = user?.displayName || user?.email?.split('@')[0] || 'User';
+  const firstName = user?.displayName?.split(' ')[0] || user?.email?.split('@')[0] || 'User';
 
   return (
     <DashboardLayout>
@@ -46,7 +46,7 @@ export default function DashboardPage() {
         <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">
-              Welcome back, {displayName}!
+              Welcome back, {firstName}!
             </h1>
             <p className="text-muted-foreground">
               What would you like to do today?
