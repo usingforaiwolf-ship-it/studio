@@ -7,6 +7,8 @@ import { signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfi
 import { auth } from '@/lib/firebase';
 import { FirebaseError } from 'firebase/app';
 
+const ADMIN_EMAIL = 'admin@example.com';
+
 const suggestTagsSchema = z.object({
   description: z.string().min(10, { message: 'Description must be at least 10 characters long.' }),
 });
@@ -78,8 +80,13 @@ export async function authenticate(
   try {
     const email = formData.get('email') as string;
     const password = formData.get('password') as string;
-    await signInWithEmailAndPassword(auth, email, password);
-    return { success: true }
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+
+    if (userCredential.user.email === ADMIN_EMAIL) {
+      return { success: true, redirectTo: '/dashboard' };
+    }
+
+    return { success: true, redirectTo: '/' };
   } catch (error) {
     if (error instanceof FirebaseError) {
       switch (error.code) {
@@ -119,7 +126,12 @@ export async function signUp(
   try {
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     await updateProfile(userCredential.user, { displayName: `${firstName} ${lastName}` });
-    return { success: true }
+    
+    if (email === ADMIN_EMAIL) {
+        return { success: true, redirectTo: '/dashboard' };
+    }
+
+    return { success: true, redirectTo: '/' };
   } catch (error) {
     if (error instanceof FirebaseError) {
       switch (error.code) {
