@@ -46,7 +46,7 @@ export default function LoginPage() {
             title: 'Login Successful',
             description: 'Welcome back!',
         });
-        router.push('/dashboard');
+        router.push('/');
     }
   }, [state, toast, router]);
 

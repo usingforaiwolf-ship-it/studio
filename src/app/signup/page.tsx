@@ -47,7 +47,7 @@ export default function SignupPage() {
         title: 'Sign-up Successful',
         description: "Welcome! You're now logged in.",
       });
-      router.push('/dashboard');
+      router.push('/');
     }
   }, [state, toast, router]);
 
