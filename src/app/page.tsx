@@ -21,9 +21,15 @@ export default function LandingPage() {
 
   return (
     <div className="bg-background">
-      <header className="absolute top-0 right-0 p-4 flex items-center gap-4">
-        <UserNav />
-        <ThemeToggle />
+      <header className="flex items-center justify-between p-4">
+        <Link href="/" className="flex items-center gap-2 text-primary">
+            <Notebook className="w-8 h-8" />
+            <span className="text-2xl font-bold text-foreground">NoteShare</span>
+        </Link>
+        <div className="flex items-center gap-4">
+            <UserNav />
+            <ThemeToggle />
+        </div>
       </header>
       <main className="flex flex-col items-center justify-center min-h-screen p-4 text-center">
         <div className="flex flex-col items-center justify-center gap-6">
@@ -56,6 +62,7 @@ export default function LandingPage() {
                 <Card className="text-left h-full transition-all duration-300 hover:shadow-xl hover:-translate-y-2 cursor-pointer bg-secondary/50">
                   <CardHeader>
                     <CardTitle className="text-xl">{course.name}</CardTitle>
+
                   </CardHeader>
                   <CardContent>
                     <p className="text-muted-foreground mb-4 text-sm">
